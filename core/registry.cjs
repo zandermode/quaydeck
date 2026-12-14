@@ -34,6 +34,17 @@ function codexDesktop() {
     return []
   }
 }
+// 启动脚本不能直接运行，解析它指向的真实 .exe（可经同目录的另一脚本转发）
+function realExe(cmd, depth = 0) {
+  try {
+    let text = fs.readFileSync(cmd, 'utf8'),
+      exe = text.match(/%~dp0([^"%\r\n]+\.exe)/i)
+    if (exe) return path.resolve(path.dirname(cmd), exe[1])
+    let next = text.match(/%~dp0([^"%\r\n]+\.cmd)/i)
+    if (next && depth < 2) return realExe(path.resolve(path.dirname(cmd), next[1]), depth + 1)
+  } catch {}
+  return ''
+}
 function registry(s) {
   const { run, one, event } = s
   for (let k of [
@@ -118,25 +129,25 @@ function registry(s) {
       if (name === 'OpenCode')
         options.unshift(path.join(process.env.APPDATA, 'npm/node_modules/opencode-ai/bin/opencode.exe'))
       if (name === 'Codex') options.push(...codexDesktop())
-      let exe = options.find((x) => fs.existsSync(x))
-      if (!exe) continue
-      exe = fs.realpathSync(exe)
-      if (one('select * from tool_instances where path=? collate nocase', exe)) continue
-      if (name === 'Codex') {
-        // 桌面版更新后路径变化，改为更新已有账户，避免重复
-        let old = one(
-          "select i.account_id,i.path from tool_instances i join provider_accounts a on a.id=i.account_id join providers p on p.id=a.provider_id where a.name='Codex' and p.name='Codex (本机)'"
-        )
-        if (old) {
-          if (old.path !== exe)
-            run('update tool_instances set path=? where account_id=?', exe, old.account_id)
-          continue
-        }
-      }
       let [adapter, url] =
         catalog[name]?.[0] === 'local'
           ? catalog[name]
           : [['Codex', 'Claude', 'Gemini', 'Aider', 'OpenCode'].includes(name) ? 'cli' : 'ide', '']
+      let exe = options.find((x) => fs.existsSync(x))
+      if (!exe) continue
+      if (adapter === 'ide' && exe.endsWith('.cmd')) exe = realExe(exe) || exe
+      exe = fs.realpathSync(exe)
+      if (one('select * from tool_instances where path=? collate nocase', exe)) continue
+      // 桌面版 Codex 更新后路径变化；启动脚本解析出真实 .exe 后也要更新已有账户，避免重复
+      let old = one(
+        'select i.account_id,i.path from tool_instances i join provider_accounts a on a.id=i.account_id join providers p on p.id=a.provider_id where a.name=? and p.name=?',
+        name,
+        name + ' (本机)'
+      )
+      if (old && (name === 'Codex' || old.path.toLowerCase().endsWith('.cmd'))) {
+        if (old.path !== exe) run('update tool_instances set path=? where account_id=?', exe, old.account_id)
+        continue
+      }
       let id = add({
         name,
         adapter,
@@ -170,4 +181,4 @@ function registry(s) {
   }
   return { add, scan, catalog }
 }
-module.exports = { registry }
+module.exports = { registry, realExe }
