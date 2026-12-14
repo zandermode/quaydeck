@@ -1,0 +1,29 @@
+{
+  "name": "quaydeck",
+  "productName": "Quaydeck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local AI workbench for Windows",
+  "author": "zandermode",
+  "main": "core/main.cjs",
+  "scripts": {
+    "build": "tsc --noEmit && vite build --base=./",
+    "start": "npm run runtime && npm run build && .runtime\\electron.exe .",
+    "test": "node --test test/*.test.cjs",
+    "pack": "npm run build && pwsh -NoProfile -File scripts/package.ps1",
+    "ui": "node test/ui.cjs",
+    "runtime": "pwsh -NoProfile -File scripts/runtime.ps1"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "diff": "^8.0.2",
+    "lucide-react": "0.468.0",
+    "prettier": "^3.6.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "resedit": "^2.0.3",
+    "typescript": "5.7.3",
+    "vite": "7.3.7"
+  }
+}

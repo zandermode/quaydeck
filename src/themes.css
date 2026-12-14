@@ -1,0 +1,187 @@
+:root {
+  --bg: #101113;
+  --second: #b696ff;
+  --fg: #f2f3f5;
+  --line: color-mix(in srgb, var(--card), var(--fg) 14%);
+  --hover: color-mix(in srgb, var(--card), var(--fg) 7%);
+  --accent-bg: color-mix(in srgb, var(--card), var(--lime) 13%);
+  --dim: color-mix(in srgb, var(--fg), var(--card) 35%);
+  --tool: color-mix(in srgb, var(--card), var(--bg) 50%);
+}
+:root.light {
+  color-scheme: light;
+  --fg: #192435;
+  --dim: #556374;
+}
+:root,
+body,
+#root,
+main {
+  background: var(--bg) !important;
+  color: var(--fg) !important;
+}
+aside,
+.bar,
+.results,
+.toast,
+.tip {
+  background: var(--tool);
+}
+button,
+.avatar,
+.search input,
+.search kbd,
+th {
+  background: var(--card);
+}
+select,
+textarea,
+input,
+pre {
+  background: var(--bg);
+}
+button:hover,
+.asset:hover,
+.search kbd,
+::-webkit-scrollbar-thumb {
+  background: var(--hover);
+}
+button,
+select,
+input,
+textarea,
+section,
+aside,
+.bar,
+header,
+.foot,
+pre,
+.avatar,
+.date,
+.metrics button,
+.asset + .asset,
+.logs > div + div,
+.dialog,
+.results,
+th,
+td,
+.calendar > div {
+  border-color: var(--line);
+}
+nav button,
+.bare,
+.metrics span,
+label input,
+label select,
+textarea,
+.date,
+.empty b,
+.legend {
+  color: var(--fg);
+}
+nav button {
+  background: none;
+}
+.status,
+.asset > svg,
+.gridline span,
+.tick,
+.logs time,
+.empty,
+label,
+th,
+.search {
+  color: var(--dim);
+}
+nav button.active {
+  background: var(--accent-bg);
+  color: var(--lime);
+}
+nav button:nth-child(6):before,
+nav button:nth-child(12):before,
+.gridline {
+  background: var(--line);
+}
+.legend span + span:before {
+  background: var(--second);
+}
+.primary {
+  background: var(--lime);
+  color: var(--bg);
+}
+.primary:hover {
+  background: color-mix(in srgb, var(--lime), var(--fg) 18%);
+}
+.outline {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+.avatar,
+.avatar.local {
+  color: var(--second);
+}
+.avatar.cli {
+  color: var(--lime);
+}
+.board {
+  background:
+    radial-gradient(var(--line) 1px, transparent 1px) 0 0/18px 18px,
+    var(--bg);
+}
+.loss {
+  background: repeating-linear-gradient(var(--line) 0 1px, transparent 1px 33px);
+}
+.light .error {
+  color: #ab3f26;
+}
+.light .good i,
+.light nav i {
+  background: #148354;
+}
+.light .tip,
+.light .toast {
+  box-shadow: 0 8px 22px #11243430;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 13px;
+  padding: 18px;
+}
+.swatches button {
+  padding: 7px 7px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.swatches button[aria-pressed='true'] {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.swatches .row {
+  justify-content: space-between;
+  padding: 0 5px;
+}
+.preview {
+  padding: 10px;
+  height: 72px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+}
+.preview div {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 4px;
+}
+.preview b {
+  width: 74%;
+  height: 6px;
+  border-radius: 2px;
+}
+.preview b + b {
+  width: 44%;
+}

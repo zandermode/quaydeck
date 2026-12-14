@@ -1,0 +1,10 @@
+node_modules/
+release/
+dist/
+*.sqlite*
+.env*
+*.log
+.runtime/
+training/__pycache__/
+*.pyc
+acc-training-data/
