@@ -14,15 +14,16 @@ import {
   Database,
   ArrowUpRight,
 } from 'lucide-react'
-import { fmt, time, Panel, Chart, Empty, Table, Status, money, today } from './base'
+import { fmt, time, Panel, Chart, Empty, Table, Status, money, today, quotaText, tightest } from './base'
 export function Assets({ c, short = false, items }: any) {
-  let { d, show, adapter } = c,
+  let { d, show, adapter, quotas } = c,
     arr = items || d.provider_accounts
   return arr.length ? (
     <div className={short ? 'assets short' : 'assets'}>
       {arr.map((a: any) => {
         let k = adapter(a),
-          Icon = ({ cli: Terminal, ide: Code2, web: Globe, local: Database } as any)[k] || Cloud
+          Icon = ({ cli: Terminal, ide: Code2, web: Globe, local: Database } as any)[k] || Cloud,
+          qs = quotas.filter((q: any) => q.account_id === a.id)
         return (
           <button className="asset" key={a.id} onClick={() => show('account', a)}>
             <span className={'avatar ' + k}>
@@ -34,6 +35,7 @@ export function Assets({ c, short = false, items }: any) {
                 {k.toUpperCase()} · {d.provider_models.filter((m: any) => m.account_id === a.id).length}{' '}
                 个模型 / 工具
               </small>
+              <small>额度　{qs.length ? quotaText([tightest(qs)]) : '未知'}</small>
             </div>
             <Status s={a.status} />
             <ChevronRight />

@@ -6,6 +6,32 @@ export const fmt = (n: any) =>
   n == null ? '—' : Number(n).toLocaleString('en-US', { maximumFractionDigits: 6 })
 export const time = (t: number) => (t ? new Date(t).toLocaleString('zh-CN', { hour12: false }) : '—')
 export const today = () => new Date().setHours(0, 0, 0, 0)
+export const clock = (t: number) =>
+  new Date(t).toLocaleString('zh-CN', {
+    hour12: false,
+    month: 'numeric',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+const span = (m: number) => (m % 1440 ? (m % 60 ? m + ' 分钟' : m / 60 + ' 小时') : m / 1440 + ' 天')
+export const quotaText = (qs: any[]) =>
+  qs
+    .map(
+      (q) =>
+        q.credit_type.replace(/(\d+) 分钟/, (_, m) => span(+m)) +
+        ' 剩余 ' +
+        fmt(q.remaining_quota) +
+        q.unit +
+        (q.reset_time ? ' · ' + clock(q.reset_time) + ' 刷新' : '')
+    )
+    .join(' / ')
+export const tightest = (qs: any[]) =>
+  [...qs].sort(
+    (a, b) =>
+      a.remaining_quota / (a.total_quota || a.remaining_quota || 1) -
+      b.remaining_quota / (b.total_quota || b.remaining_quota || 1)
+  )[0]
 export const options = (items: any[]) =>
   items.map((v) => (
     <option key={v.id ?? v} value={v.id ?? v}>

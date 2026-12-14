@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { call, fmt, time, Panel, Table, Form, Field, Pick, CheckBox, Status, options } from './base'
+import { call, fmt, time, Panel, Table, Form, Field, Pick, CheckBox, Status, options, quotaText } from './base'
 const presets: any = {
   cli: { args: [] },
   mcp: { args: [] },
@@ -113,13 +113,7 @@ export function Account({ c, item }: any) {
         累计 Token　{agg.length ? fmt(agg.reduce((n: number, x: any) => n + x.i + x.o, 0)) : '不可获取'}
         　最近调用　{time(a.last_used)}
       </p>
-      <p>
-        额度　
-        {c.quotas
-          .filter((q: any) => q.account_id === id)
-          .map((q: any) => q.remaining_quota + ' ' + q.unit)
-          .join(' / ') || '未知'}
-      </p>
+      <p>额度　{quotaText(c.quotas.filter((q: any) => q.account_id === id)) || '未知'}</p>
       {a.error && <pre>{a.error}</pre>}
       {!!ms.length && (
         <>
