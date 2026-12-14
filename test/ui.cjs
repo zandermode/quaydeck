@@ -39,6 +39,8 @@ try {
       shot = async (n) => w.screenshot({ path: path.resolve('.runtime/acc-' + n + '.png') })
     await w.locator('h1').waitFor()
     assert.equal(await w.title(), 'Quaydeck')
+    // 未进入测试模式会写入正式数据目录，必须立即失败
+    assert.equal((await w.evaluate(() => window.center.call('state'))).dir, dir)
     console.log(w.url(), await w.locator('h1').textContent(), await w.locator('nav button').count())
     await w.evaluate(async () => {
       await window.center.call('scan')

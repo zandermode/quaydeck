@@ -1,7 +1,8 @@
 const { app, BrowserWindow, ipcMain, dialog, safeStorage, shell } = require('electron')
 const fs = require('node:fs'),
   path = require('node:path')
-const testDir = !app.isPackaged && process.env.ACC_TEST_DIR
+// Electron 40 下以 electron.exe . 启动时 app.isPackaged 为 true，不能用它区分测试模式
+const testDir = process.env.ACC_TEST_DIR
 if (testDir) app.setPath('userData', testDir)
 if (!app.requestSingleInstanceLock()) app.quit()
 else
@@ -182,6 +183,7 @@ else
       'browser',
       'workflows',
       'training',
+      'sync',
     ])
       require('./' + m + '.cjs')(context)
     ipcMain.handle('center', async (e, k, p = {}) => {

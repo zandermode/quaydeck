@@ -21,6 +21,19 @@ const catalog = {
   'Gemini Web': ['web', 'https://gemini.google.com'],
   Perplexity: ['web', 'https://www.perplexity.ai'],
 }
+// 桌面版 Codex（MSIX）自带命令行核心，目录名含版本号，更新后会变化
+function codexDesktop() {
+  let root = path.join(process.env.ProgramFiles || 'C:/Program Files', 'WindowsApps')
+  try {
+    return fs
+      .readdirSync(root)
+      .filter((d) => /^OpenAI\.Codex_[\d.]+_x64__\w+$/.test(d))
+      .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))
+      .map((d) => path.join(root, d, 'app', 'resources', 'codex.exe'))
+  } catch {
+    return []
+  }
+}
 function registry(s) {
   const { run, one, event } = s
   for (let k of [
@@ -104,10 +117,22 @@ function registry(s) {
       ]
       if (name === 'OpenCode')
         options.unshift(path.join(process.env.APPDATA, 'npm/node_modules/opencode-ai/bin/opencode.exe'))
+      if (name === 'Codex') options.push(...codexDesktop())
       let exe = options.find((x) => fs.existsSync(x))
       if (!exe) continue
       exe = fs.realpathSync(exe)
       if (one('select * from tool_instances where path=? collate nocase', exe)) continue
+      if (name === 'Codex') {
+        // 桌面版更新后路径变化，改为更新已有账户，避免重复
+        let old = one(
+          "select i.account_id,i.path from tool_instances i join provider_accounts a on a.id=i.account_id join providers p on p.id=a.provider_id where a.name='Codex' and p.name='Codex (本机)'"
+        )
+        if (old) {
+          if (old.path !== exe)
+            run('update tool_instances set path=? where account_id=?', exe, old.account_id)
+          continue
+        }
+      }
       let [adapter, url] =
         catalog[name]?.[0] === 'local'
           ? catalog[name]

@@ -17,7 +17,7 @@ Windows x64。开发与测试使用系统 Node 22，运行时使用 Electron 自
 
 ## 目录
 - src：React 界面；dist：构建结果
-- core：主进程模块，main、store、registry、connect、usage、quota、router、team、execute、browser、workflows、training
+- core：主进程模块，main、store、registry、connect、usage、quota、router、team、execute、browser、workflows、training、sync
 - migrations：SQLite 迁移，按 user_version 顺序执行
 - scripts：运行时准备、图标、NSIS 安装器和打包
 - test：单元测试、真实程序联调脚本和界面测试
@@ -25,7 +25,7 @@ Windows x64。开发与测试使用系统 Node 22，运行时使用 Electron 自
 - assets：应用图标
 
 ## 测试
-npm test 运行 11 个测试文件，覆盖存储、连接器、计量、额度、调度、编排、执行、工作流、训练、远程节点和安全。测试只写入临时目录和临时数据库，不触碰正式数据。真实联调脚本（live-cli、live-ollama、live-team、live-claim、browser）需要本机安装对应程序，不在 npm test 中运行。界面测试用 Playwright 驱动 Electron，需要可用的 playwright 模块。
+npm test 运行 12 个测试文件，覆盖存储、连接器、计量、额度、调度、编排、执行、工作流、训练、远程节点、安全和本机登录同步。测试只写入临时目录和临时数据库，不触碰正式数据。真实联调脚本（live-cli、live-ollama、live-team、live-claim、browser）需要本机安装对应程序，不在 npm test 中运行。界面测试用 Playwright 驱动 Electron，需要可用的 playwright 模块。
 
 ## 环境变量
 

@@ -250,6 +250,9 @@ function App() {
               )}
               {page === 1 && (
                 <>
+                  <button className="primary" onClick={() => run('sync', {}, () => notify('同步完成'))}>
+                    同步本机登录
+                  </button>
                   <button
                     onClick={() => run('scan', {}, (n: number) => notify('扫描完成，新增 ' + n + ' 个工具'))}
                   >
