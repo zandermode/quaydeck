@@ -2,6 +2,9 @@
 
 按可复现证据验收。自动化夹具只进入临时库。未实测的账户能力保持待验。证据来自仓库根目录的 *.log，最新一批为 tests.log、packaged-ui2.log、final-pack.log 和 ollama.log。
 
+## 改名后复测
+改名 Quaydeck 后重新执行 npm run build（1608 个模块，JS 290.10 kB）、npm test（16 项全部通过，耗时 36927 毫秒）和 npm run ui（UI OK，pageerror 数组为空，训练与审查批注通过）。安装包未重新生成，release 目录仍是改名之前的产物。
+
 ## 单元测试
 tests.log 运行 11 个测试文件共 16 项，全部通过，耗时 21065 毫秒。regression.log 早 92 秒运行同批测试，15 通过 1 失败：safety.test.cjs 第 12 项「人工补充仅进入后续调用，纯文本缓存不重复扣费」，断言 3 不等于 2。该项在 tests.log 中已通过。
 

@@ -38,3 +38,6 @@ New API 及自定义同源 JSON 规则、定时发现、选择性自动领取、
 
 ## Phase 8 · 工作流后端通过，界面集成中
 图校验、连线、分支、定时、可复制工作流、声明式连接器。node --test test/flow.test.cjs 通过 3/3。node test/live-cli.cjs 真实 Codex 只读响应 ACC_OK，输入 19836，输出 6，缓存 11136。还需拖拽界面与 Windows 包。下一步联调、验收、记录实际限制。
+
+## Phase 9 · 改名开源，文档与验收补齐
+项目改名 Quaydeck，包名、产品名、窗口标题、安装包和更新文件名同步。补齐 AGENT_SPEC.md、DEVELOPMENT.md、ACCEPTANCE.md 和 MIT LICENSE，README 链接全部可用。改名后重新构建通过，npm test 16/16 通过，界面冒烟通过。仓库 github.com/zandermode/quaydeck 公开，只发布源码，不含安装包、构建结果和运行时。缺口：改名后未重新执行 npm run pack，release 目录仍是旧文件名产物。
