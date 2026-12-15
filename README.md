@@ -1,8 +1,62 @@
-# Quaydeck · Windows 桌面预览版
+<div align="center">
 
-## 打开应用
+# Quaydeck
 
-双击 release/win-x64/Quaydeck.exe，或运行 release/Quaydeck-0.1.1-Setup.exe 安装到自选目录。免安装目录须保持完整。桌面主程序自带运行环境，无需浏览器、开发服务器或付费 API。安装包尚未签名。运行测试、外部 CLI 和训练各自需要本机相应程序。
+**把本机 AI 账户、订阅 CLI 和本地模型，放进一个可审计的 Windows 工作台。**
+
+统一发现与接入 · 多 Agent 任务编排 · 自动路由 · Token / 额度 / 预算 · 文件审查
+
+[![下载 Windows 安装包](https://img.shields.io/badge/下载-Windows%20安装包-b8e62e?style=for-the-badge&logo=windows&logoColor=black)](https://github.com/zandermode/quaydeck/releases/latest)
+[![Release](https://img.shields.io/github/v/release/zandermode/quaydeck?style=flat-square)](https://github.com/zandermode/quaydeck/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+[![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D4?style=flat-square&logo=windows)](https://github.com/zandermode/quaydeck)
+[![测试](https://img.shields.io/badge/tests-22%20passed-brightgreen?style=flat-square)](DEVELOPMENT.md)
+
+[下载最新版](https://github.com/zandermode/quaydeck/releases/latest) · [五分钟上手](#五分钟起步) · [支持工具](#支持工具) · [安全边界](#安全与隐私) · [English](README.en.md)
+
+</div>
+
+![Quaydeck 控制台](docs/screenshots/dashboard.png)
+
+> 截图使用独立演示数据库和虚构数据；实际账户、额度与用量来自你的本机环境。
+
+## 为什么使用 Quaydeck
+
+你的 AI 能力可能分散在 Codex、Qoder、CodeBuddy、Ollama 和多个网页订阅中。Quaydeck 把它们集中到一个桌面应用：
+
+- **统一资产视图**：发现本机工具，查看连接状态、可用模型、订阅剩余额度和刷新时间。
+- **按任务选择模型**：根据质量、能力标签、费用、预算和额度自动路由，而不是手动来回切换。
+- **多 Agent 协作**：支持 SINGLE、REVIEW、TEAM、DEBATE、CONSENSUS、COMPETITION 等执行模式。
+- **用量与成本可见**：汇总本机 CLI 与平台调用的 Token、缓存、推理、费用和项目消耗。
+- **执行过程可核查**：文件写入前后差异、命令审批、执行日志、人工接管和断点恢复。
+- **数据留在本机**：本地数据库、Windows 用户加密密钥；不上传对话内容，不导入系统浏览器 Cookie。
+
+## 支持工具
+
+| 类型     | 已支持                                                                         | 说明                                                         |
+| -------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| 订阅 CLI | Codex、Qoder CLI 全球版 / CN、CodeBuddy CLI、OpenCode、Claude Code、Gemini CLI | 使用各 CLI 自己的登录态；测试连接会进行最小真实调用          |
+| 本地模型 | Ollama、LM Studio，以及 OpenAI 兼容 / Anthropic / Gemini / New API 端点        | 本地服务模型发现、协议适配、密钥加密                         |
+| 桌面 IDE | Cursor、Qoder、Trae、WorkBuddy、MiniMax Code 等                                | 可发现、检查和启动；**IDE 内部聊天不能直接作为无头模型后端** |
+| 网页 AI  | Claude、Gemini、Perplexity 等                                                  | 独立浏览器会话；选择器和站点流程可能随网页改版失效           |
+| 扩展     | MCP stdio、自定义连接器、工作流与本地训练                                      | 按权限运行，详见连接器和 Agent 文档                          |
+
+TRAE CLI、MiniMax Code CLI 已完成接入，但仍需有效登录和可用额度；WorkBuddy 内置 CLI 入口不完整时不会作为可用后端导入。
+
+| 资产与额度                                   | 账户与模型                                       | 任务调度                                |
+| -------------------------------------------- | ------------------------------------------------ | --------------------------------------- |
+| ![资产与额度](docs/screenshots/accounts.png) | ![账户详情](docs/screenshots/account-detail.png) | ![任务调度](docs/screenshots/tasks.png) |
+
+## 下载与安装
+
+1. 前往 [Releases](https://github.com/zandermode/quaydeck/releases/latest) 下载 `Quaydeck-*-Setup.exe`。
+2. 运行安装程序，或下载 release 资产中的免安装压缩包（如提供）。
+3. 打开 Quaydeck，进入 **AI 资产中心 → 同步本机登录**，或先 **扫描本机**。
+4. 对目标 CLI 点击 **测试连接**。成功后会启用默认模型并开启自动调度；失败则不会参与路由。
+
+**环境要求：** Windows 10 / 11 x64。桌面主程序自带运行环境，无需 Node.js、浏览器开发服务器或付费 API；外部 CLI、MCP、Python、Git 和训练功能仍需各自的本机程序。
+
+**安全提示：** 安装包尚未代码签名，Windows 可能显示发布者未知。请仅从本仓库 Releases 下载，并核对 `update.json` 中的 SHA-256。校验和只能验证文件一致性，不能证明发布者身份。
 
 ## 五分钟起步
 
@@ -36,8 +90,28 @@
 - 插件与协议见 [CONNECTOR_SPEC.md](CONNECTOR_SPEC.md)，角色与工具见 [AGENT_SPEC.md](AGENT_SPEC.md)。
 - [架构](ARCHITECTURE.md) · [开发计划](DEVELOPMENT_PLAN.md) · [本地 API](API_SPEC.md) · [开发者指南](DEVELOPMENT.md) · [验收记录](ACCEPTANCE.md)。
 
-## 数据与更新
+## 数据、更新与安全边界
 
 设置中心可打开数据目录。关闭应用后备份整个目录与项目文件夹。凭据由 Windows 用户加密，跨用户复制后可能需要重新填写。应用的普通日志、项目正文、训练数据和备份没有全盘加密。卸载保留用户数据。新版安装程序和 update.json 放在同一目录，选择「从安装包更新」，核验版本和 SHA-256 后确认。清单校验仅检测文件一致性，必须独立确认来源可信。
+
+- 本项目是本地优先的预览版，**不是完整的操作系统安全沙箱或企业级权限隔离**。
+- 外部 CLI、MCP、Python 与 Git 以当前用户权限运行；只使用可信程序、目录和项目。
+- 文件、代码、网络与浏览器能力需要按账户授权，工具执行还需要逐次审批。
+- 不导入系统浏览器 Cookie，不读取或展示 CLI 令牌内容；网页登录、MFA、验证码和风控由用户本人完成。
+- 用量来自本机可识别记录和实际平台调用，可能因轮转历史、多设备、重复采集或字段缺失而不完整，不能替代供应商账单。
+- 目前主要面向 Windows；尚无 Agent 独立 worktree、手机端和跨设备会话同步。
+
+## 参与贡献
+
+欢迎提交 Issue、复现记录、CLI 输出夹具、文档改进和 PR。开发与测试说明见 [DEVELOPMENT.md](DEVELOPMENT.md)，连接器协议见 [CONNECTOR_SPEC.md](CONNECTOR_SPEC.md)。提交前请运行：
+
+```powershell
+npm test
+npm run build
+```
+
+如果 Quaydeck 对你有帮助，欢迎给仓库一个 Star，或在讨论区分享你的使用场景。
+
+## License
 
 本项目以 MIT 协议开源，见 [LICENSE](LICENSE)。
