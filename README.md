@@ -49,7 +49,7 @@ TRAE CLI、MiniMax Code CLI 已完成接入，但仍需有效登录和可用额�
 
 ## 下载与安装
 
-1. 前往 [Releases](https://github.com/zandermode/quaydeck/releases/latest) 下载 `Quaydeck-*-Setup.exe`。
+1. 前往 [Releases](https://github.com/zandermode/quaydeck/releases/latest) 下载 `Quaydeck-*-Setup.exe`。若该版本提供的是 `.part01of06` 等分卷，请按 Release 顶部的合并说明生成安装包，并核对 SHA-256。
 2. 运行安装程序，或下载 release 资产中的免安装压缩包（如提供）。
 3. 打开 Quaydeck，进入 **AI 资产中心 → 同步本机登录**，或先 **扫描本机**。
 4. 对目标 CLI 点击 **测试连接**。成功后会启用默认模型并开启自动调度；失败则不会参与路由。

@@ -42,7 +42,7 @@ TRAE CLI and MiniMax Code CLI are implemented but still require a valid login an
 
 ## Quick start
 
-1. Download `Quaydeck-*-Setup.exe` from [Releases](https://github.com/zandermode/quaydeck/releases/latest).
+1. Download `Quaydeck-*-Setup.exe` from [Releases](https://github.com/zandermode/quaydeck/releases/latest). If only `.part01of06` archive parts are available, follow the merge instructions at the top of the release and verify the SHA-256.
 2. Launch Quaydeck and open **AI Assets → Sync local logins**, or run **Scan local tools**.
 3. Select **Test connection** for a CLI. A minimal prompt verifies inference; on success, the default model is enabled for routing.
 4. Create a project, set its budget and model scope, then start with a SINGLE task.
