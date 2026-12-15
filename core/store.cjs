@@ -51,6 +51,8 @@ function open(dir, notify = () => {}) {
     })
   if (one('pragma user_version').user_version === 1)
     tx(() => db.exec(fs.readFileSync(path.join(__dirname, '../migrations/002.sql'), 'utf8')))
+  if (one('pragma user_version').user_version === 2)
+    tx(() => db.exec(fs.readFileSync(path.join(__dirname, '../migrations/003.sql'), 'utf8')))
   function event(kind, msg, id = null) {
     run(
       'insert into system_events(time,kind,message,task_id) values(?,?,?,?)',

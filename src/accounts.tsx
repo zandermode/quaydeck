@@ -1,5 +1,18 @@
 import { useState } from 'react'
-import { call, fmt, time, Panel, Table, Form, Field, Pick, CheckBox, Status, options, quotaText } from './base'
+import {
+  call,
+  fmt,
+  time,
+  Panel,
+  Table,
+  Form,
+  Field,
+  Pick,
+  CheckBox,
+  Status,
+  options,
+  quotaText,
+} from './base'
 const presets: any = {
   cli: { args: [] },
   mcp: { args: [] },
@@ -109,6 +122,9 @@ export function Account({ c, item }: any) {
         {k === 'web' && <button onClick={() => run('web', { id, shot: true })}>保存截图</button>}
       </div>
       <p>{a.url || d.tool_instances.find((x: any) => x.account_id === id)?.path}</p>
+      {conf.cliKind && (
+        <p>测试连接会发送一次最短对话；成功后启用默认模型并开启自动调度，失败则关闭自动调度。</p>
+      )}
       <p>
         累计 Token　{agg.length ? fmt(agg.reduce((n: number, x: any) => n + x.i + x.o, 0)) : '不可获取'}
         　最近调用　{time(a.last_used)}
